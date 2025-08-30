@@ -11,8 +11,10 @@ import UserDashboard from './pages/UserDashboard';
 import OrganizerDashboard from './pages/OrganizerDashboard';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import { useSelector } from 'react-redux';
 
 function App() {
+   const { user } = useSelector(state => state.auth);
   return (
     <Router>
       <div className="min-h-screen bg-gray-50 font-inter">
@@ -20,14 +22,19 @@ function App() {
         <main>
           <Routes>
             <Route path="/" element={<LandingPage />} />
-            <Route path="/events" element={<EventDiscovery />} />
-            <Route path="/event/:id" element={<EventDetail />} />
-            <Route path="/create-event" element={<CreateEvent />} />
-            <Route path="/checkout/:eventId" element={<Checkout />} />
-            <Route path="/dashboard" element={<UserDashboard />} />
-            <Route path="/organizer-dashboard" element={<OrganizerDashboard />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/events" element={<EventDiscovery />} />
+            <Route path="/event/:id" element={<EventDetail />} />
+            <Route path="/checkout/:eventId" element={<Checkout />} />
+
+{user &&(
+  <>
+            <Route path="/create-event" element={<CreateEvent />} />
+            <Route path="/dashboard" element={<UserDashboard />} />
+            <Route path="/organizer-dashboard" element={<OrganizerDashboard />} />
+            </>
+          )}
           </Routes>
         </main>
         <Footer />

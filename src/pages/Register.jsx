@@ -13,6 +13,7 @@ const Register = () => {
     email: '',
     password: '',
     confirmPassword: '',
+    role: 'user', // default role
   });
 
   const { isLoading, error, isAuthenticated } = useSelector(state => state.auth);
@@ -47,6 +48,7 @@ const Register = () => {
       name: formData.name,
       email: formData.email,
       password: formData.password,
+      role: formData.role, // include role
     }));
   };
 
@@ -72,6 +74,7 @@ const Register = () => {
               </div>
             )}
 
+            {/* Name */}
             <div>
               <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
                 Full name
@@ -91,6 +94,7 @@ const Register = () => {
               </div>
             </div>
 
+            {/* Email */}
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
                 Email address
@@ -110,6 +114,7 @@ const Register = () => {
               </div>
             </div>
 
+            {/* Password */}
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
                 Password
@@ -136,6 +141,7 @@ const Register = () => {
               </div>
             </div>
 
+            {/* Confirm Password */}
             <div>
               <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-2">
                 Confirm password
@@ -158,6 +164,24 @@ const Register = () => {
               )}
             </div>
 
+            {/* Role Selection */}
+            <div>
+              <label htmlFor="role" className="block text-sm font-medium text-gray-700 mb-2">
+                Select Role
+              </label>
+              <select
+                id="role"
+                name="role"
+                value={formData.role}
+                onChange={handleChange}
+                className="input-field"
+              >
+                <option value="user">User</option>
+                <option value="manager">Manager</option>
+              </select>
+            </div>
+
+            {/* Terms */}
             <div className="flex items-center">
               <input
                 id="terms"
@@ -178,6 +202,7 @@ const Register = () => {
               </label>
             </div>
 
+            {/* Submit */}
             <button
               type="submit"
               disabled={isLoading || formData.password !== formData.confirmPassword}
